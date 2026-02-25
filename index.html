@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 6 – Semejanza de Triángulos | Colegio Escolaris</title>
+    <meta name="description"
+        content="Guía didáctica interactiva sobre Semejanza de Triángulos para Segundo Básico – Colegio Escolaris.">
+    <style>
+        /* ===========================================
+   Guía Didáctica – Colegio Escolaris
+   Semejanza de Triángulos | Segundo Básico
+   Lección 6
+   =========================================== */
+
+        :root {
+            --primary-orange: #db6015;
+            --primary-yellow: #f7be00;
+            --primary-blue: #244b5a;
+            --primary-red: #993921;
+            --bg-light-blue: #f0f8ff;
+            --bg-white: #ffffff;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition-speed: 0.45s;
+            --border-radius: 14px;
+            --shadow-soft: 0 4px 20px rgba(36, 75, 90, 0.10);
+            --shadow-medium: 0 6px 24px rgba(36, 75, 90, 0.15);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f0f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== Contenedor Principal ===== */
+        .presentation-container {
+            background-color: var(--bg-white);
+            width: 100%;
+            max-width: 960px;
+            height: 100%;
+            max-height: 640px;
+            position: relative;
+            box-shadow: var(--shadow-medium);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== Área de Diapositivas ===== */
+        .slides-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 36px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+            transform: translateX(30px);
+            background: var(--bg-white);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .slide.exit-left {
+            transform: translateX(-30px);
+        }
+
+        /* ===== Flechas de Navegación ===== */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1a3a47 100%);
+            color: white;
+            border: none;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 14px rgba(36, 75, 90, 0.35);
+            transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .nav-arrow:hover {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #c04d10 100%);
+            transform: translateY(-50%) scale(1.12);
+            box-shadow: 0 6px 20px rgba(219, 96, 21, 0.35);
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(0.97);
+        }
+
+        .nav-arrow svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .left-arrow {
+            left: 14px;
+        }
+
+        .right-arrow {
+            right: 14px;
+        }
+
+        /* ===== Indicador de Progreso ===== */
+        .progress-bar {
+            height: 5px;
+            background: linear-gradient(90deg, var(--bg-light-blue), #e0e0e0);
+            width: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-yellow));
+            transition: width 0.4s ease;
+            border-radius: 0 3px 3px 0;
+        }
+
+        /* ===== Tipografía ===== */
+        .title-main {
+            color: var(--primary-blue);
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+
+        .slide-title {
+            color: var(--primary-blue);
+            font-size: 1.85rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 4px solid var(--primary-yellow);
+            padding-bottom: 0.4rem;
+            display: inline-block;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            color: var(--primary-red);
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        /* ===== Portada ===== */
+        .cover-design {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            gap: 8px;
+        }
+
+        .grade-badge {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-red));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .hero-illustration {
+            margin: 10px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .hero-message {
+            color: var(--primary-blue);
+            font-size: 1.35rem;
+            font-weight: 600;
+            max-width: 520px;
+        }
+
+        /* ===== Content Box ===== */
+        .content-box {
+            background: var(--bg-light-blue);
+            padding: 22px 26px;
+            border-radius: var(--border-radius);
+            border-left: 6px solid var(--primary-orange);
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: #333;
+        }
+
+        /* ===== Split Layout ===== */
+        .split-layout {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .split-layout>div {
+            flex: 1;
+        }
+
+        /* ===== Lista de Objetivos ===== */
+        .objective-list {
+            list-style: none;
+        }
+
+        .objective-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 1.2rem;
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+            border-left: 5px solid var(--primary-yellow);
+            transition: transform 0.2s;
+        }
+
+        .objective-list li:hover {
+            transform: translateX(4px);
+        }
+
+        .objective-list .icon {
+            font-size: 1.8rem;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        /* ===== Tarjetas de Preguntas ===== */
+        .question-cards {
+            display: flex;
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            box-shadow: var(--shadow-soft);
+            border-bottom: 4px solid var(--primary-yellow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        /* ===== Palabras Clave ===== */
+        .keywords-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .keyword-item {
+            background: white;
+            border: 2px solid var(--bg-light-blue);
+            padding: 16px;
+            border-radius: var(--border-radius);
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .keyword-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-orange);
+        }
+
+        .kw-title {
+            color: var(--primary-orange);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .kw-desc {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        /* ===== Custom List ===== */
+        .custom-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .custom-list li {
+            padding: 10px 0;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .custom-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== Fórmula / Ratio Box ===== */
+        .formula-box {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            background: white;
+            padding: 18px 32px;
+            border-radius: var(--border-radius);
+            display: inline-block;
+            margin: 16px 0;
+            box-shadow: 0 4px 18px rgba(153, 57, 33, 0.12);
+            border: 2px solid rgba(153, 57, 33, 0.15);
+        }
+
+        .formula-explanation {
+            font-size: 1.15rem;
+            margin-top: 10px;
+        }
+
+        .formula-explanation p {
+            margin: 4px 0;
+        }
+
+        /* ===== Ratio Display ===== */
+        .ratio-display {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .ratio-item {
+            background: white;
+            border: 2px solid var(--primary-yellow);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s;
+        }
+
+        .ratio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .ratio-item .equals {
+            color: #28a745;
+            font-weight: 800;
+        }
+
+        /* ===== Steps (Pasos) ===== */
+        .step-box .step {
+            display: flex;
+            margin-bottom: 12px;
+            background: var(--bg-light-blue);
+            padding: 14px 16px;
+            border-radius: 10px;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .step-box .step:hover {
+            background: #e3f0fa;
+        }
+
+        .step-num {
+            background: var(--primary-blue);
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: 14px;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, var(--primary-yellow), #ffd633);
+            color: var(--primary-blue);
+            padding: 18px 28px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 14px;
+            display: inline-block;
+            box-shadow: 0 4px 14px rgba(247, 190, 0, 0.3);
+            text-align: center;
+        }
+
+        .solution-box {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-top: 12px;
+            border-left: 4px solid var(--primary-yellow);
+            font-size: 1.05rem;
+        }
+
+        .solution-box p {
+            margin: 4px 0;
+        }
+
+        /* ===== Quizzes & Actividades ===== */
+        .quiz-container {
+            background: var(--bg-light-blue);
+            padding: 26px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .options.stacked {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 11px 22px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 28px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 110px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(36, 75, 90, 0.2);
+        }
+
+        .option-btn.correct {
+            background: #28a745;
+            border-color: #28a745;
+            color: white;
+            pointer-events: none;
+        }
+
+        .option-btn.incorrect {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        .option-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .feedback-box {
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .feedback-box.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-box.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .reflexion {
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 8px;
+            color: #444;
+        }
+
+        /* ===== Hidden ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== Botones de Acción ===== */
+        .btn-retry,
+        .btn-next-q,
+        .btn-reveal {
+            background: linear-gradient(135deg, var(--primary-orange), #c55212);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-retry:hover,
+        .btn-next-q:hover,
+        .btn-reveal:hover {
+            background: linear-gradient(135deg, var(--primary-red), #7c2e1a);
+            transform: translateY(-2px);
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 14px;
+            background: #fff8e1;
+            color: #795548;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-yellow);
+            text-align: left;
+            font-size: 1.05rem;
+        }
+
+        /* ===== Constructor Game ===== */
+        .game-container {
+            text-align: center;
+        }
+
+        .triangle-pairs {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 12px 0;
+        }
+
+        .triangle-pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            background: white;
+            border-radius: 12px;
+            padding: 14px 20px;
+            border: 3px solid #e0e0e0;
+            cursor: pointer;
+            transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .triangle-pair:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .triangle-pair.selected {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(36, 75, 90, 0.15);
+        }
+
+        .triangle-pair.correct-pair {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .triangle-pair.incorrect-pair {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .pair-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .btn-check-game {
+            background: linear-gradient(135deg, var(--primary-blue), #1a3a47);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-check-game:hover {
+            background: linear-gradient(135deg, var(--primary-orange), #c55212);
+            transform: translateY(-2px);
+        }
+
+        /* ===== Metacognición ===== */
+        .metacognition .thought-bubble {
+            background: white;
+            padding: 16px 22px;
+            border-radius: 18px 18px 18px 4px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-soft);
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 1.15rem;
+            border-left: 4px solid var(--primary-yellow);
+            transition: transform 0.2s;
+        }
+
+        .metacognition .thought-bubble:hover {
+            transform: translateX(6px);
+        }
+
+        /* ===== Cierre ===== */
+        .trophy-animation {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .stars-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 12px 0;
+        }
+
+        .stars-container span {
+            font-size: 2.2rem;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        .stars-container span:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .stars-container span:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .stars-container span:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+
+        .stars-container span:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(0.85);
+            }
+        }
+
+        /* ===== Slide Counter ===== */
+        .slide-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: #aab;
+            font-weight: 600;
+            z-index: 50;
+        }
+
+        /* ===== Angle Mark ===== */
+        .angle-label {
+            font-size: 8px;
+            font-weight: bold;
+        }
+
+        /* ===== Responsividad ===== */
+        @media (max-width: 700px) {
+            .slide {
+                padding: 20px 50px;
+            }
+
+            .title-main {
+                font-size: 1.9rem;
+            }
+
+            .slide-title {
+                font-size: 1.4rem;
+            }
+
+            .split-layout {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .formula-box {
+                font-size: 2rem;
+                padding: 12px 20px;
+            }
+
+            .nav-arrow {
+                width: 42px;
+                height: 42px;
+            }
+
+            .nav-arrow svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .question-cards {
+                flex-direction: column;
+            }
+
+            .keywords-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ratio-display {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .triangle-pair {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 16px 40px;
+            }
+
+            .title-main {
+                font-size: 1.5rem;
+            }
+
+            .slide-title {
+                font-size: 1.2rem;
+            }
+
+            .objective-list li {
+                font-size: 1rem;
+                padding: 10px 12px;
+            }
+
+            .quiz-question {
+                font-size: 1.1rem;
+            }
+
+            .option-btn {
+                font-size: 0.95rem;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="presentation-container">
+
+        <!-- Barra de progreso superior -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 5%;"></div>
+        </div>
+
+        <!-- Flecha Izquierda -->
+        <button id="prevBtn" class="nav-arrow left-arrow" style="visibility: hidden;" aria-label="Diapositiva anterior">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <div class="slides-container" id="slidesContainer">
+
+            <!-- ========================================= -->
+            <!-- 1. PORTADA -->
+            <!-- ========================================= -->
+            <section class="slide active">
+                <div class="cover-design">
+                    <div class="grade-badge">Segundo Básico · Matemática · Lección 6</div>
+                    <h1 class="title-main">Semejanza de Triángulos</h1>
+                    <div class="hero-illustration">
+                        <svg width="300" height="170" viewBox="0 0 300 170">
+                            <!-- Triángulo pequeño (naranja) -->
+                            <polygon points="20,140 80,140 20,80" fill="#fff5eb" stroke="#db6015" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <text x="8" y="115" font-size="10" fill="#db6015" font-weight="bold"
+                                transform="rotate(-90 10 115)">3</text>
+                            <text x="42" y="155" font-size="10" fill="#db6015" font-weight="bold">4</text>
+                            <text x="52" y="102" font-size="10" fill="#db6015" font-weight="bold"
+                                transform="rotate(-45 52 102)">5</text>
+
+                            <!-- Símbolo de semejanza centrado -->
+                            <text x="130" y="110" font-size="28" fill="#f7be00" font-weight="bold"
+                                text-anchor="middle">∼</text>
+
+                            <!-- Triángulo grande (azul) -->
+                            <polygon points="180,150 290,150 180,20" fill="#eef6fa" stroke="#244b5a" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <text x="166" y="92" font-size="11" fill="#244b5a" font-weight="bold"
+                                transform="rotate(-90 168 92)">6</text>
+                            <text x="228" y="165" font-size="11" fill="#244b5a" font-weight="bold">8</text>
+                            <text x="238" y="74" font-size="11" fill="#244b5a" font-weight="bold"
+                                transform="rotate(-50 240 74)">10</text>
+                        </svg>
+                    </div>
+                    <p class="hero-message">¡Descubre cómo las figuras pueden tener la misma forma aunque cambien de
+                        tamaño!</p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 2. OBJETIVOS DE APRENDIZAJE -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">🎯 Objetivos de Aprendizaje</h2>
+                <div class="content-box">
+                    <ul class="objective-list">
+                        <li>
+                            <div class="icon">🔍</div>
+                            <span><strong>Identificar</strong> cuándo dos triángulos son semejantes.</span>
+                        </li>
+                        <li>
+                            <div class="icon">📐</div>
+                            <span><strong>Aplicar</strong> los criterios LLL, LAL y AA para demostrar
+                                semejanza.</span>
+                        </li>
+                        <li>
+                            <div class="icon">🧮</div>
+                            <span><strong>Resolver</strong> problemas usando proporciones entre lados
+                                correspondientes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 3. ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">💭 Conocimientos Previos</h2>
+                <div class="content-box interact-box">
+                    <p class="subtitle">Antes de empezar, pensemos un momento:</p>
+                    <div class="question-cards">
+                        <div class="card">
+                            <div class="card-icon">🔲</div>
+                            <p>¿Qué significa que dos figuras tengan la misma forma?</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">🏠</div>
+                            <p>¿Has visto objetos pequeños que son versiones reducidas de otros más grandes?</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">⚖️</div>
+                            <p>¿Qué es una proporción?</p>
+                        </div>
+                    </div>
+                    <button class="btn-reveal" id="btnReveal">Ver Pistas 💡</button>
+                    <div id="revealAnswers" class="hidden-message">
+                        <p>💡 Una <strong>proporción</strong> es una igualdad entre dos razones. Por ejemplo: si una
+                            foto mide 3×4 cm y la amplías a 6×8 cm, ambas tienen la <strong>misma proporción</strong>
+                            (se multiplicó por 2). ¡Las figuras tienen la misma forma!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 4. PALABRAS CLAVE -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">🔑 Palabras Clave</h2>
+                <div class="keywords-grid">
+                    <div class="keyword-item">
+                        <div class="kw-title">🔷 Semejanza</div>
+                        <div class="kw-desc">Dos figuras son semejantes si tienen la misma forma, aunque difieran en
+                            tamaño.</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="kw-title">⚖️ Proporción</div>
+                        <div class="kw-desc">Igualdad entre dos razones. Ejemplo: 3/6 = 4/8 (ambas valen 0.5).</div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="kw-title">📏 Lados correspondientes</div>
+                        <div class="kw-desc">Lados que ocupan la misma posición relativa en dos triángulos semejantes.
+                        </div>
+                    </div>
+                    <div class="keyword-item">
+                        <div class="kw-title">📐 Ángulos correspondientes</div>
+                        <div class="kw-desc">Ángulos que tienen la misma medida en ambos triángulos semejantes.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 5. ¿QUÉ SIGNIFICA SEMEJANZA? -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">¿Qué significa que dos triángulos sean semejantes?</h2>
+                <div class="split-layout">
+                    <div class="text-content">
+                        <p style="font-size:1.15rem; line-height:1.7; color:#333;">
+                            Dos triángulos son <strong>semejantes</strong> cuando:
+                        </p>
+                        <ul class="custom-list" style="margin-top:10px;">
+                            <li>✅ Tienen la <strong>misma forma</strong>.</li>
+                            <li>✅ Sus <strong>ángulos correspondientes</strong> son iguales.</li>
+                            <li>✅ Sus <strong>lados correspondientes</strong> están en proporción.</li>
+                        </ul>
+                        <p style="font-size:1.05rem; color:#666; margin-top:12px;">
+                            Se escribe: △ABC <strong style="color:#db6015;">∼</strong> △DEF
+                        </p>
+                    </div>
+                    <div class="visual-content" style="text-align:center;">
+                        <svg width="260" height="210" viewBox="0 0 260 210">
+                            <!-- Triángulo pequeño -->
+                            <polygon points="20,160 80,160 50,90" fill="#fff5eb" stroke="#db6015" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Vértices en las puntas -->
+                            <text x="10" y="175" font-size="12" fill="#db6015" font-weight="bold">A</text>
+                            <text x="80" y="175" font-size="12" fill="#db6015" font-weight="bold">B</text>
+                            <text x="44" y="82" font-size="12" fill="#db6015" font-weight="bold">C</text>
+
+                            <!-- Triángulo grande -->
+                            <polygon points="130,170 240,170 185,40" fill="#eef6fa" stroke="#244b5a" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Vértices en las puntas -->
+                            <text x="118" y="185" font-size="12" fill="#244b5a" font-weight="bold">D</text>
+                            <text x="242" y="185" font-size="12" fill="#244b5a" font-weight="bold">E</text>
+                            <text x="179" y="32" font-size="12" fill="#244b5a" font-weight="bold">F</text>
+
+                            <!-- Símbolo -->
+                            <text x="100" y="130" font-size="22" fill="#f7be00" font-weight="bold">∼</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 6. CRITERIO LLL – CONCEPTO -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">📏 Criterio LLL (Lado-Lado-Lado)</h2>
+                <div class="content-box text-center">
+                    <p style="font-size:1.2rem; margin-bottom:14px;">
+                        Si los <strong>tres lados</strong> de un triángulo son <strong>proporcionales</strong> a los
+                        tres lados de otro triángulo, entonces los triángulos son <strong
+                            style="color:#db6015;">semejantes</strong>.
+                    </p>
+                    <div class="formula-box" style="font-size:1.6rem;">
+                        <span style="color:#db6015;">a</span> / <span style="color:#244b5a;">d</span> =
+                        <span style="color:#db6015;">b</span> / <span style="color:#244b5a;">e</span> =
+                        <span style="color:#db6015;">c</span> / <span style="color:#244b5a;">f</span>
+                    </div>
+                    <p style="margin-top:14px; font-size:1.05rem; color:#555;">
+                        Si todas las razones entre lados correspondientes son <strong>iguales</strong>, ¡los triángulos
+                        son semejantes por LLL!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 7. CRITERIO LLL – EJEMPLO VISUAL -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">📏 Criterio LLL – Ejemplo</h2>
+                <div class="split-layout">
+                    <div class="visual-content" style="text-align:center;">
+                        <svg width="260" height="200" viewBox="0 0 260 200">
+                            <!-- Triángulo 1 (naranja, pequeño) -->
+                            <polygon points="20,160 80,160 20,80" fill="#fff5eb" stroke="#db6015" stroke-width="3.5"
+                                stroke-linejoin="round" />
+                            <text x="7" y="125" font-size="11" fill="#db6015" font-weight="bold"
+                                transform="rotate(-90 10 125)">3 cm</text>
+                            <text x="38" y="175" font-size="11" fill="#db6015" font-weight="bold">4 cm</text>
+                            <text x="50" y="112" font-size="10" fill="#993921" font-weight="bold"
+                                transform="rotate(-53 52 112)">5 cm</text>
+
+                            <!-- Triángulo 2 (azul, grande) -->
+                            <polygon points="130,180 250,180 130,20" fill="#eef6fa" stroke="#244b5a" stroke-width="3.5"
+                                stroke-linejoin="round" />
+                            <text x="114" y="105" font-size="11" fill="#244b5a" font-weight="bold"
+                                transform="rotate(-90 118 105)">6 cm</text>
+                            <text x="175" y="195" font-size="11" fill="#244b5a" font-weight="bold">8 cm</text>
+                            <text x="192" y="88" font-size="10" fill="#993921" font-weight="bold"
+                                transform="rotate(-53 194 88)">10 cm</text>
+                        </svg>
+                    </div>
+                    <div class="text-content">
+                        <p style="font-size:1.1rem; margin-bottom:10px;"><strong>Verificamos las proporciones:</strong>
+                        </p>
+                        <div class="ratio-display" style="flex-direction:column; align-items:flex-start;">
+                            <div class="ratio-item">6 ÷ 3 = <span class="equals">2</span></div>
+                            <div class="ratio-item">8 ÷ 4 = <span class="equals">2</span></div>
+                            <div class="ratio-item">10 ÷ 5 = <span class="equals">2</span></div>
+                        </div>
+                        <div class="conclusion-box" style="margin-top:12px;">
+                            ✅ Todas las razones son iguales → <strong>Semejantes por LLL</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 8. CRITERIO LAL – CONCEPTO -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">📐 Criterio LAL (Lado-Ángulo-Lado)</h2>
+                <div class="content-box text-center">
+                    <p style="font-size:1.2rem; margin-bottom:14px;">
+                        Si <strong>dos lados</strong> de un triángulo son proporcionales a dos lados de otro, y el
+                        <strong>ángulo comprendido</strong> (entre esos lados) es <strong>igual</strong>, entonces los
+                        triángulos son <strong style="color:#db6015;">semejantes</strong>.
+                    </p>
+                    <div style="margin: 16px 0;">
+                        <svg width="420" height="140" viewBox="0 0 420 140">
+                            <!-- Triángulo 1: (20,120) (100,120) (60,30) -->
+                            <polygon points="20,120 100,120 60,30" fill="#fff5eb" stroke="#db6015" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Arco 60° en vértice (20,120): de borde horizontal a borde diagonal -->
+                            <path d="M 35,120 A 15,15 0 0,0 26,106" stroke="#f7be00" stroke-width="2.5" fill="none" />
+                            <text x="38" y="110" font-size="8" fill="#f7be00" font-weight="bold">60°</text>
+                            <!-- Labels FUERA del triángulo -->
+                            <text x="14" y="68" font-size="9" fill="#db6015" font-weight="bold">Lado 1</text>
+                            <text x="80" y="68" font-size="9" fill="#db6015" font-weight="bold">Lado 2</text>
+
+                            <!-- Símbolo centrado -->
+                            <text x="185" y="80" font-size="28" fill="#f7be00" font-weight="bold"
+                                text-anchor="middle">∼</text>
+
+                            <!-- Triángulo 2: (260,130) (400,130) (330,10) -->
+                            <polygon points="260,130 400,130 330,10" fill="#eef6fa" stroke="#244b5a" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Arco 60° en vértice (260,130) -->
+                            <path d="M 280,130 A 20,20 0 0,0 270,113" stroke="#f7be00" stroke-width="2.5" fill="none" />
+                            <text x="284" y="118" font-size="9" fill="#f7be00" font-weight="bold">60°</text>
+                            <!-- Labels FUERA del triángulo -->
+                            <text x="266" y="58" font-size="9" fill="#244b5a" font-weight="bold">Lado 1'</text>
+                            <text x="368" y="58" font-size="9" fill="#244b5a" font-weight="bold">Lado 2'</text>
+                        </svg>
+                    </div>
+                    <p style="font-size:1.05rem; color:#555;">
+                        El ángulo <strong>entre</strong> los dos lados debe ser el mismo en ambos triángulos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 9. CRITERIO LAL – EJEMPLO VISUAL -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">📐 Criterio LAL – Ejemplo</h2>
+                <div class="split-layout">
+                    <div class="visual-content" style="text-align:center;">
+                        <svg width="260" height="200" viewBox="0 0 260 200">
+                            <!-- Triángulo 1: (15,160) (75,160) (45,75) -->
+                            <polygon points="15,160 75,160 45,75" fill="#fff5eb" stroke="#db6015" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Arco 60° en vértice (15,160) -->
+                            <path d="M 29,160 A 14,14 0 0,0 20,147" stroke="#f7be00" stroke-width="2.5" fill="none" />
+                            <text x="30" y="150" font-size="8" fill="#f7be00" font-weight="bold">60°</text>
+                            <!-- Medidas FUERA -->
+                            <text x="4" y="118" font-size="11" fill="#db6015" font-weight="bold">5</text>
+                            <text x="66" y="112" font-size="11" fill="#db6015" font-weight="bold">7</text>
+
+                            <!-- Triángulo 2: (115,185) (245,185) (180,15) -->
+                            <polygon points="115,185 245,185 180,15" fill="#eef6fa" stroke="#244b5a" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Arco 60° en vértice (115,185) -->
+                            <path d="M 137,185 A 22,22 0 0,0 123,165" stroke="#f7be00" stroke-width="2.5" fill="none" />
+                            <text x="138" y="175" font-size="10" fill="#f7be00" font-weight="bold">60°</text>
+                            <!-- Medidas FUERA -->
+                            <text x="124" y="102" font-size="12" fill="#244b5a" font-weight="bold">10</text>
+                            <text x="222" y="96" font-size="12" fill="#244b5a" font-weight="bold">14</text>
+                        </svg>
+                    </div>
+                    <div class="text-content">
+                        <p style="font-size:1.1rem; margin-bottom:10px;"><strong>Verificamos:</strong></p>
+                        <div class="ratio-display" style="flex-direction:column; align-items:flex-start;">
+                            <div class="ratio-item">10 ÷ 5 = <span class="equals">2</span></div>
+                            <div class="ratio-item">14 ÷ 7 = <span class="equals">2</span></div>
+                        </div>
+                        <p style="margin:10px 0; font-size:1.1rem; color:#333;">
+                            Ángulo entre ellos: <strong style="color:#f7be00;">60° = 60°</strong> ✓
+                        </p>
+                        <div class="conclusion-box">
+                            ✅ Lados proporcionales + ángulo igual → <strong>Semejantes por LAL</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 10. CRITERIO AA – CONCEPTO -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">🔺 Criterio AA (Ángulo-Ángulo)</h2>
+                <div class="content-box text-center">
+                    <p style="font-size:1.2rem; margin-bottom:14px;">
+                        Si <strong>dos ángulos</strong> de un triángulo son iguales a dos ángulos de otro, entonces los
+                        triángulos son <strong style="color:#db6015;">semejantes</strong>.
+                    </p>
+                    <p style="font-size:1.1rem; color:#555; margin-bottom:14px;">
+                        ¿Por qué basta con dos? Porque si dos ángulos son iguales, el <strong>tercer ángulo
+                            también</strong> será igual
+                        (ya que la suma siempre es 180°).
+                    </p>
+                    <div class="formula-box" style="font-size:1.4rem;">
+                        ∠A = ∠D &nbsp;&nbsp;y&nbsp;&nbsp; ∠B = ∠E &nbsp;&nbsp;→&nbsp;&nbsp; △ABC ∼ △DEF
+                    </div>
+                    <p style="margin-top:14px; font-size:1.05rem; color:#555;">
+                        ¡Es el criterio más fácil de aplicar! Solo necesitas verificar <strong>dos ángulos</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 11. CRITERIO AA – EJEMPLO VISUAL -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">🔺 Criterio AA – Ejemplo</h2>
+                <div class="split-layout">
+                    <div class="visual-content" style="text-align:center;">
+                        <svg width="260" height="200" viewBox="0 0 260 200">
+                            <!-- Triángulo 1: (15,160) (90,160) (52,75) -->
+                            <polygon points="15,160 90,160 52,75" fill="#fff5eb" stroke="#db6015" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Arco 40° en vértice inferior-izq (15,160) -->
+                            <path d="M 31,160 A 16,16 0 0,0 21,145" stroke="#993921" stroke-width="2" fill="none" />
+                            <text x="32" y="150" font-size="8" fill="#993921" font-weight="bold">40°</text>
+                            <!-- Arco 70° en vértice inferior-der (90,160) -->
+                            <path d="M 74,160 A 16,16 0 0,1 84,145" stroke="#244b5a" stroke-width="2" fill="none" />
+                            <text x="62" y="150" font-size="8" fill="#244b5a" font-weight="bold">70°</text>
+                            <!-- Arco 70° en vértice superior (52,75) -->
+                            <path d="M 47,86 A 12,12 0 0,1 57,86" stroke="#666" stroke-width="1.5" fill="none" />
+                            <text x="44" y="100" font-size="8" fill="#666" font-weight="bold">70°</text>
+
+                            <!-- Triángulo 2: (120,180) (245,180) (182,30) -->
+                            <polygon points="120,180 245,180 182,30" fill="#eef6fa" stroke="#244b5a" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <!-- Arco 40° en vértice inferior-izq (120,180) -->
+                            <path d="M 144,180 A 24,24 0 0,0 129,158" stroke="#993921" stroke-width="2" fill="none" />
+                            <text x="144" y="170" font-size="9" fill="#993921" font-weight="bold">40°</text>
+                            <!-- Arco 70° en vértice inferior-der (245,180) -->
+                            <path d="M 221,180 A 24,24 0 0,1 236,158" stroke="#244b5a" stroke-width="2" fill="none" />
+                            <text x="206" y="170" font-size="9" fill="#244b5a" font-weight="bold">70°</text>
+                            <!-- Arco 70° en vértice superior (182,30) -->
+                            <path d="M 176,45 A 16,16 0 0,1 188,45" stroke="#666" stroke-width="1.5" fill="none" />
+                            <text x="174" y="60" font-size="9" fill="#666" font-weight="bold">70°</text>
+                        </svg>
+                    </div>
+                    <div class="text-content">
+                        <p style="font-size:1.1rem; margin-bottom:10px;"><strong>Ángulos del Triángulo 1:</strong></p>
+                        <p style="font-size:1.1rem; color:#333;">
+                            <span style="color:#993921; font-weight:bold;">40°</span>,
+                            <span style="color:#244b5a; font-weight:bold;">70°</span>,
+                            <span style="color:#666; font-weight:bold;">70°</span>
+                        </p>
+                        <p style="font-size:1.1rem; margin: 10px 0;"><strong>Ángulos del Triángulo 2:</strong></p>
+                        <p style="font-size:1.1rem; color:#333;">
+                            <span style="color:#993921; font-weight:bold;">40°</span>,
+                            <span style="color:#244b5a; font-weight:bold;">70°</span>,
+                            <span style="color:#666; font-weight:bold;">70°</span>
+                        </p>
+                        <p style="margin:10px 0; font-size:1rem; color:#555;">
+                            El tercer ángulo (70°) es igual automáticamente: 180° − 40° − 70° = 70°
+                        </p>
+                        <div class="conclusion-box">
+                            ✅ Dos ángulos iguales → <strong>Semejantes por AA</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 12. APLICACIÓN GUIADA -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">🪜 Aplicación Guiada</h2>
+                <div class="split-layout">
+                    <div class="text-content step-box">
+                        <p style="font-size:1.1rem; margin-bottom:10px;">
+                            <strong>Problema:</strong> Un triángulo tiene lados
+                            <strong style="color:#db6015;">4 cm</strong>,
+                            <strong style="color:#db6015;">6 cm</strong> y
+                            <strong style="color:#db6015;">8 cm</strong>.
+                            Otro tiene lados
+                            <strong style="color:#244b5a;">8 cm</strong>,
+                            <strong style="color:#244b5a;">12 cm</strong> y
+                            <strong style="color:#244b5a;">x</strong>.
+                            ¿Cuánto vale <strong>x</strong>?
+                        </p>
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <div>
+                                <strong>Encontrar la razón:</strong><br>
+                                8 ÷ 4 = <strong>2</strong> &nbsp;|&nbsp; 12 ÷ 6 = <strong>2</strong>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <div>
+                                <strong>Aplicar la misma razón:</strong><br>
+                                x = 8 × 2 = <strong style="color:#28a745;">16 cm</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-content" style="text-align:center;">
+                        <svg width="240" height="190" viewBox="0 0 240 190">
+                            <!-- Triángulo 1 -->
+                            <polygon points="15,150 65,150 40,70" fill="#fff5eb" stroke="#db6015" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <text x="4" y="115" font-size="9" fill="#db6015" font-weight="bold"
+                                transform="rotate(-90 8 115)">4</text>
+                            <text x="32" y="164" font-size="9" fill="#db6015" font-weight="bold">6</text>
+                            <text x="52" y="102" font-size="9" fill="#db6015" font-weight="bold">8</text>
+
+                            <!-- Triángulo 2 -->
+                            <polygon points="110,175 210,175 160,15" fill="#eef6fa" stroke="#244b5a" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <text x="125" y="100" font-size="10" fill="#244b5a" font-weight="bold"
+                                transform="rotate(-73 127 100)">8</text>
+                            <text x="150" y="188" font-size="10" fill="#244b5a" font-weight="bold">12</text>
+                            <text x="192" y="88" font-size="13" fill="#28a745" font-weight="bold">x</text>
+                        </svg>
+                        <div class="conclusion-box" style="margin-top:6px; font-size:1.2rem;">
+                            x = <strong>16 cm</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 13. ACTIVIDAD DE COMPRENSIÓN -->
+            <!-- ========================================= -->
+            <section class="slide interactive-activity">
+                <h2 class="slide-title">✏️ Actividad de Comprensión</h2>
+                <div class="quiz-container" id="quiz-1">
+                    <p class="quiz-question">Un triángulo tiene lados 3, 4 y 5 cm. Otro tiene lados 9, 12 y 15 cm. ¿Son
+                        semejantes? ¿Por qué criterio?</p>
+                    <div class="options stacked">
+                        <button class="option-btn" data-correct="true"
+                            data-expl="9÷3 = 3, 12÷4 = 3, 15÷5 = 3. Todas las razones son iguales = 3. ¡Son semejantes por LLL!">Sí,
+                            por criterio LLL</button>
+                        <button class="option-btn" data-correct="false"
+                            data-expl="El criterio AA se aplica cuando comparamos ángulos, no lados. Aquí nos dieron los tres lados, así que debemos comparar proporciones (LLL).">Sí,
+                            por criterio AA</button>
+                        <button class="option-btn" data-correct="false"
+                            data-expl="Comprobemos: 9÷3 = 3, 12÷4 = 3, 15÷5 = 3. Las proporciones son iguales, así que SÍ son semejantes.">No,
+                            no son semejantes</button>
+                    </div>
+                    <div class="feedback-box hidden">
+                        <p class="fb-text"></p>
+                        <button class="btn-retry hidden">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 13b. ACTIVIDAD DE COMPRENSIÓN 2 -->
+            <!-- ========================================= -->
+            <section class="slide interactive-activity">
+                <h2 class="slide-title">✏️ Actividad de Comprensión</h2>
+                <div class="quiz-container" id="quiz-1b">
+                    <p class="quiz-question">Dos triángulos tienen ángulos de 50° y 60°. ¿Qué criterio usamos para
+                        afirmar que son semejantes?</p>
+                    <div class="options stacked">
+                        <button class="option-btn" data-correct="false"
+                            data-expl="LLL se usa cuando conocemos los tres lados, no los ángulos. Aquí conocemos dos ángulos.">Criterio
+                            LLL</button>
+                        <button class="option-btn" data-correct="false"
+                            data-expl="LAL se usa con dos lados proporcionales y un ángulo incluido. Aquí solo tenemos ángulos.">Criterio
+                            LAL</button>
+                        <button class="option-btn" data-correct="true"
+                            data-expl="¡Correcto! Si dos ángulos de un triángulo son iguales a dos ángulos de otro, son semejantes por AA. El tercer ángulo será 180° − 50° − 60° = 70° en ambos.">Criterio
+                            AA</button>
+                    </div>
+                    <div class="feedback-box hidden">
+                        <p class="fb-text"></p>
+                        <button class="btn-retry hidden">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 14. JUEGO – CONSTRUCTOR DE SEMEJANZA -->
+            <!-- ========================================= -->
+            <section class="slide interactive-activity" style="justify-content: flex-start; padding-top: 24px;">
+                <h2 class="slide-title">🎮 Constructor de Semejanza</h2>
+                <div class="quiz-container game-container" id="game-1">
+                    <p class="quiz-question">¿Cuál par de triángulos es semejante? Selecciona el par correcto.</p>
+
+                    <div class="triangle-pairs">
+                        <div class="triangle-pair" data-pair="A" data-correct="false">
+                            <div>
+                                <div class="pair-label">Triángulo A₁</div>
+                                <svg width="90" height="84" viewBox="0 0 90 84">
+                                    <polygon points="10,68 80,68 45,10" fill="#fff5eb" stroke="#db6015" stroke-width="2"
+                                        stroke-linejoin="round" />
+                                    <text x="12" y="42" font-size="9" fill="#db6015" font-weight="bold">2</text>
+                                    <text x="66" y="42" font-size="9" fill="#db6015" font-weight="bold">3</text>
+                                    <text x="40" y="82" font-size="9" fill="#db6015" font-weight="bold">4</text>
+                                </svg>
+                            </div>
+                            <div style="font-size:1.5rem; color:#aaa;">↔</div>
+                            <div>
+                                <div class="pair-label">Triángulo A₂</div>
+                                <svg width="110" height="84" viewBox="0 0 110 84">
+                                    <polygon points="10,72 100,72 55,10" fill="#eef6fa" stroke="#244b5a"
+                                        stroke-width="2" stroke-linejoin="round" />
+                                    <text x="16" y="44" font-size="9" fill="#244b5a" font-weight="bold">5</text>
+                                    <text x="82" y="44" font-size="9" fill="#244b5a" font-weight="bold">7</text>
+                                    <text x="50" y="84" font-size="9" fill="#244b5a" font-weight="bold">9</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="triangle-pair" data-pair="B" data-correct="true">
+                            <div>
+                                <div class="pair-label">Triángulo B₁</div>
+                                <svg width="90" height="84" viewBox="0 0 90 84">
+                                    <polygon points="10,70 85,70 10,10" fill="#fff5eb" stroke="#db6015" stroke-width="2"
+                                        stroke-linejoin="round" />
+                                    <text x="0" y="44" font-size="9" fill="#db6015" font-weight="bold">5</text>
+                                    <text x="36" y="82" font-size="9" fill="#db6015" font-weight="bold">7</text>
+                                </svg>
+                            </div>
+                            <div style="font-size:1.5rem; color:#aaa;">↔</div>
+                            <div>
+                                <div class="pair-label">Triángulo B₂</div>
+                                <svg width="110" height="84" viewBox="0 0 110 84">
+                                    <polygon points="10,72 105,72 10,10" fill="#eef6fa" stroke="#244b5a"
+                                        stroke-width="2" stroke-linejoin="round" />
+                                    <text x="0" y="46" font-size="9" fill="#244b5a" font-weight="bold">10</text>
+                                    <text x="46" y="84" font-size="9" fill="#244b5a" font-weight="bold">14</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="triangle-pair" data-pair="C" data-correct="false">
+                            <div>
+                                <div class="pair-label">Triángulo C₁</div>
+                                <svg width="90" height="84" viewBox="0 0 90 84">
+                                    <polygon points="10,68 80,68 45,10" fill="#fff5eb" stroke="#db6015" stroke-width="2"
+                                        stroke-linejoin="round" />
+                                    <text x="12" y="42" font-size="9" fill="#db6015" font-weight="bold">6</text>
+                                    <text x="66" y="42" font-size="9" fill="#db6015" font-weight="bold">6</text>
+                                    <text x="40" y="82" font-size="9" fill="#db6015" font-weight="bold">6</text>
+                                </svg>
+                            </div>
+                            <div style="font-size:1.5rem; color:#aaa;">↔</div>
+                            <div>
+                                <div class="pair-label">Triángulo C₂</div>
+                                <svg width="110" height="84" viewBox="0 0 110 84">
+                                    <polygon points="10,72 100,72 55,10" fill="#eef6fa" stroke="#244b5a"
+                                        stroke-width="2" stroke-linejoin="round" />
+                                    <text x="16" y="44" font-size="9" fill="#244b5a" font-weight="bold">10</text>
+                                    <text x="82" y="44" font-size="9" fill="#244b5a" font-weight="bold">15</text>
+                                    <text x="50" y="84" font-size="9" fill="#244b5a" font-weight="bold">12</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-check-game" id="btnCheckGame">Verificar Selección ✅</button>
+                    <div class="feedback-box hidden" id="gameFeedback">
+                        <p class="fb-text"></p>
+                        <button class="btn-retry hidden" id="gameRetry">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 15. APLICACIÓN PRÁCTICA -->
+            <!-- ========================================= -->
+            <section class="slide interactive-activity">
+                <h2 class="slide-title">🌍 Aplicación Práctica</h2>
+                <div class="quiz-container" id="quiz-practical">
+                    <p class="quiz-question">Un plano a escala muestra un triángulo con lados de 3 cm, 4 cm y 5 cm. En
+                        la realidad, el lado más pequeño mide 6 m. ¿Cuánto miden los otros dos lados reales?</p>
+                    <p style="color:#666; font-size:0.95rem; margin-bottom:14px;"><em>Pista: encuentra el factor de
+                            escala primero (6 m ÷ 3 cm = 2)</em></p>
+                    <div class="options stacked">
+                        <button class="option-btn" data-correct="true"
+                            data-expl="Factor de escala: 6 ÷ 3 = 2. Entonces: 4 × 2 = 8 m y 5 × 2 = 10 m. ¡Correcto!">8
+                            m y 10 m</button>
+                        <button class="option-btn" data-correct="false"
+                            data-expl="El factor de escala es 6 ÷ 3 = 2 (no 3). Entonces: 4 × 2 = 8 m y 5 × 2 = 10 m.">12
+                            m y 15 m</button>
+                        <button class="option-btn" data-correct="false"
+                            data-expl="9 m y 11 m no son proporcionales. Factor: 6 ÷ 3 = 2. Correcto: 4 × 2 = 8 m y 5 × 2 = 10 m.">9
+                            m y 11 m</button>
+                    </div>
+                    <div class="feedback-box hidden">
+                        <p class="fb-text"></p>
+                        <p class="reflexion"><strong>🤔 Reflexiona:</strong> Los planos de arquitectura, mapas y
+                            maquetas usan semejanza de triángulos. ¡Las proporciones están en todas partes!</p>
+                        <button class="btn-retry hidden">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 16. REPASO FINAL -->
+            <!-- ========================================= -->
+            <section class="slide interactive-activity">
+                <h2 class="slide-title">📝 Repaso Final</h2>
+                <div class="quiz-container multi-quiz" id="quiz-final">
+                    <!-- Pregunta 1 -->
+                    <div class="q-block active">
+                        <p><strong>Pregunta 1 de 5:</strong> ¿Qué significa que dos triángulos sean semejantes?</p>
+                        <div class="options stacked">
+                            <button class="option-btn" data-correct="false"
+                                data-expl="Iguales en todo (congruentes) no es lo mismo que semejantes. Los semejantes tienen la misma forma pero pueden tener diferente tamaño.">Que
+                                son iguales en todo</button>
+                            <button class="option-btn" data-correct="true"
+                                data-expl="¡Exacto! Los triángulos semejantes tienen la misma forma (ángulos iguales) pero pueden ser de diferente tamaño (lados proporcionales).">Que
+                                tienen la misma forma pero pueden tener diferente tamaño</button>
+                            <button class="option-btn" data-correct="false"
+                                data-expl="Semejanza no se refiere al área, sino a la forma. Dos triángulos pueden tener la misma área y no ser semejantes.">Que
+                                tienen la misma área</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="q-block hidden">
+                        <p><strong>Pregunta 2 de 5:</strong> ¿Cuál es la diferencia entre congruencia y semejanza?</p>
+                        <div class="options stacked">
+                            <button class="option-btn" data-correct="false"
+                                data-expl="En la semejanza, las figuras tienen la misma forma pero no necesariamente el mismo tamaño. En la congruencia sí son exactamente iguales.">No
+                                hay diferencia, son lo mismo</button>
+                            <button class="option-btn" data-correct="true"
+                                data-expl="¡Correcto! Congruentes = misma forma Y mismo tamaño. Semejantes = misma forma pero pueden tener diferente tamaño.">Congruentes
+                                = mismo tamaño; Semejantes = misma forma, diferente tamaño</button>
+                            <button class="option-btn" data-correct="false"
+                                data-expl="Es al revés: los congruentes tienen el mismo tamaño. Los semejantes tienen lados proporcionales, no necesariamente iguales.">Semejantes
+                                tienen el mismo tamaño; Congruentes tienen lados proporcionales</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3 -->
+                    <div class="q-block hidden">
+                        <p><strong>Pregunta 3 de 5:</strong> Si dos triángulos tienen ángulos de 30° y 80°, ¿son
+                            semejantes?</p>
+                        <div class="options">
+                            <button class="option-btn" data-correct="true"
+                                data-expl="Sí. Si comparten dos ángulos (30° y 80°), el tercero también es igual: 180° − 30° − 80° = 70°. Son semejantes por AA.">Sí,
+                                por AA</button>
+                            <button class="option-btn" data-correct="false"
+                                data-expl="Sí conocemos dos ángulos iguales, podemos aplicar AA. No necesitamos lados para el criterio AA.">No,
+                                faltan datos</button>
+                            <button class="option-btn" data-correct="false"
+                                data-expl="El criterio correcto aquí es AA (Ángulo-Ángulo), ya que conocemos dos ángulos iguales.">Sí,
+                                por LLL</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 4 -->
+                    <div class="q-block hidden">
+                        <p><strong>Pregunta 4 de 5:</strong> Si un triángulo tiene lados 5, 10, 15 y otro tiene lados 1,
+                            2, 3, ¿son semejantes?</p>
+                        <div class="options">
+                            <button class="option-btn" data-correct="true"
+                                data-expl="5÷1=5, 10÷2=5, 15÷3=5. ¡Todas las razones son iguales! Son semejantes por LLL con factor de escala 5.">Sí</button>
+                            <button class="option-btn" data-correct="false"
+                                data-expl="Verificamos: 5÷1=5, 10÷2=5, 15÷3=5. Todas las razones son iguales, así que SÍ son semejantes por LLL.">No</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 5 -->
+                    <div class="q-block hidden">
+                        <p><strong>Pregunta 5 de 5:</strong> Un triángulo tiene lados 6, 8 y 10. Si otro triángulo
+                            semejante tiene el lado más corto de 12 cm, ¿cuánto mide su lado más largo?</p>
+                        <div class="options">
+                            <button class="option-btn" data-correct="false"
+                                data-expl="Factor: 12 ÷ 6 = 2. El lado más largo es 10 × 2 = 20, no 16.">16</button>
+                            <button class="option-btn" data-correct="true"
+                                data-expl="Factor de escala: 12 ÷ 6 = 2. Lado más largo: 10 × 2 = 20. ¡Excelente!">20</button>
+                            <button class="option-btn" data-correct="false"
+                                data-expl="24 sería si el factor fuera diferente. Factor real: 12 ÷ 6 = 2. Máximo: 10 × 2 = 20.">24</button>
+                        </div>
+                    </div>
+
+                    <div class="feedback-box hidden full-width">
+                        <p class="fb-text"></p>
+                        <button class="btn-next-q hidden">Siguiente Pregunta ➡️</button>
+                        <button class="btn-retry hidden">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 17. METACOGNICIÓN -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <h2 class="slide-title">🧠 Reflexión Final</h2>
+                <div class="content-box interact-box metacognition">
+                    <div class="thought-bubble">
+                        <p>💭 ¿Qué criterio de semejanza comprendí mejor: LLL, LAL o AA?</p>
+                    </div>
+                    <div class="thought-bubble">
+                        <p>💭 ¿Cuál criterio necesito practicar más?</p>
+                    </div>
+                    <div class="thought-bubble">
+                        <p>💭 ¿Cómo me ayudan las proporciones a resolver problemas de semejanza?</p>
+                    </div>
+                    <p class="subtitle text-center" style="margin-top:18px;">
+                        <em>Tómate un momento para pensar en tus respuestas. ¡El aprendizaje es un proceso!</em>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- 18. CIERRE -->
+            <!-- ========================================= -->
+            <section class="slide">
+                <div class="cover-design text-center">
+                    <div class="stars-container">
+                        <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                    </div>
+                    <div class="hero-illustration trophy-animation">
+                        <span style="font-size: 72px;">🏆</span>
+                    </div>
+                    <h1 class="title-main" style="color:#28a745;">¡Buen trabajo!</h1>
+                    <p class="hero-message" style="margin-bottom: 1rem;">
+                        ¡Ahora puedes identificar figuras semejantes como un verdadero matemático!
+                    </p>
+                    <p class="hero-message" style="font-size:1.1rem; color:#666;">
+                        Has completado con éxito la lección sobre <strong>Semejanza de Triángulos</strong>
+                        y los criterios <strong>LLL</strong>, <strong>LAL</strong> y <strong>AA</strong>.
+                    </p>
+                    <div class="grade-badge" style="margin-top:12px;">Colegio Escolaris &middot; ¡Sigue adelante!</div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Flecha Derecha -->
+        <button id="nextBtn" class="nav-arrow right-arrow" aria-label="Diapositiva siguiente">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <!-- Contador de diapositiva -->
+        <div class="slide-counter" id="slideCounter">1 / 18</div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ===== Navegación =====
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressFill = document.getElementById('progressFill');
+            const slideCounter = document.getElementById('slideCounter');
+            let currentSlide = 0;
+
+            function updateNavButtons() {
+                prevBtn.style.visibility = currentSlide === 0 ? 'hidden' : 'visible';
+                nextBtn.style.visibility = currentSlide === slides.length - 1 ? 'hidden' : 'visible';
+
+                // Barra de progreso
+                const pct = ((currentSlide + 1) / slides.length) * 100;
+                if (progressFill) progressFill.style.width = pct + '%';
+                if (slideCounter) slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active', 'exit-left');
+                    if (i === index) slide.classList.add('active');
+                });
+                updateNavButtons();
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) { currentSlide--; showSlide(currentSlide); }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) { currentSlide++; showSlide(currentSlide); }
+            });
+
+            // Teclado: flechas izquierda/derecha
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                    currentSlide--; showSlide(currentSlide);
+                } else if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                    currentSlide++; showSlide(currentSlide);
+                }
+            });
+
+            showSlide(currentSlide);
+
+            // ===== Quizzes =====
+            const quizzes = document.querySelectorAll('.quiz-container');
+
+            quizzes.forEach(quiz => {
+                if (quiz.classList.contains('multi-quiz')) {
+                    setupMultiQuiz(quiz);
+                } else if (quiz.classList.contains('game-container')) {
+                    // Skip – handled separately
+                } else {
+                    setupSingleQuiz(quiz);
+                }
+            });
+
+            function setupSingleQuiz(quiz) {
+                const options = quiz.querySelectorAll('.option-btn');
+                const feedbackBox = quiz.querySelector('.feedback-box');
+                const feedbackText = quiz.querySelector('.fb-text');
+                const retryBtn = quiz.querySelector('.btn-retry');
+
+                options.forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        options.forEach(b => b.disabled = true);
+
+                        const isCorrect = this.dataset.correct === 'true';
+                        const customExpl = this.dataset.expl || '';
+
+                        feedbackBox.classList.remove('hidden', 'success', 'error');
+
+                        if (isCorrect) {
+                            this.classList.add('correct');
+                            feedbackBox.classList.add('success');
+                            feedbackText.innerHTML = `✅ ¡Correcto! ${customExpl || '¡Muy bien hecho!'}`;
+                            if (retryBtn) retryBtn.classList.add('hidden');
+                        } else {
+                            this.classList.add('incorrect');
+                            feedbackBox.classList.add('error');
+                            feedbackText.innerHTML = `❌ Incorrecto. ${customExpl || '¡Inténtalo de nuevo!'}`;
+                            if (retryBtn) retryBtn.classList.remove('hidden');
+                        }
+                    });
+                });
+
+                if (retryBtn) {
+                    retryBtn.addEventListener('click', () => {
+                        feedbackBox.classList.add('hidden');
+                        options.forEach(b => {
+                            b.disabled = false;
+                            b.classList.remove('correct', 'incorrect');
+                        });
+                    });
+                }
+            }
+
+            function setupMultiQuiz(quiz) {
+                const blocks = quiz.querySelectorAll('.q-block');
+                const feedbackBox = quiz.querySelector('.feedback-box');
+                const feedbackText = quiz.querySelector('.fb-text');
+                const retryBtn = quiz.querySelector('.btn-retry');
+                const nextQBtn = quiz.querySelector('.btn-next-q');
+                let currentQIndex = 0;
+
+                blocks.forEach((block, index) => {
+                    const options = block.querySelectorAll('.option-btn');
+
+                    options.forEach(btn => {
+                        btn.addEventListener('click', function () {
+                            options.forEach(b => b.disabled = true);
+                            const isCorrect = this.dataset.correct === 'true';
+                            const customExpl = this.dataset.expl || '';
+
+                            feedbackBox.classList.remove('hidden', 'success', 'error');
+
+                            if (isCorrect) {
+                                this.classList.add('correct');
+                                feedbackBox.classList.add('success');
+                                feedbackText.innerHTML = `✅ ¡Excelente! ${customExpl}`;
+                                if (retryBtn) retryBtn.classList.add('hidden');
+
+                                if (currentQIndex < blocks.length - 1) {
+                                    nextQBtn.classList.remove('hidden');
+                                } else {
+                                    feedbackText.innerHTML += ' 🎉 ¡Has completado todo el repaso!';
+                                    nextQBtn.classList.add('hidden');
+                                }
+                            } else {
+                                this.classList.add('incorrect');
+                                feedbackBox.classList.add('error');
+                                feedbackText.innerHTML = `❌ Incorrecto. ${customExpl || 'Revisa tus notas e inténtalo de nuevo.'}`;
+                                if (retryBtn) retryBtn.classList.remove('hidden');
+                                nextQBtn.classList.add('hidden');
+                            }
+                        });
+                    });
+                });
+
+                if (retryBtn) {
+                    retryBtn.addEventListener('click', () => {
+                        feedbackBox.classList.add('hidden');
+                        const curr = blocks[currentQIndex].querySelectorAll('.option-btn');
+                        curr.forEach(b => {
+                            b.disabled = false;
+                            b.classList.remove('correct', 'incorrect');
+                        });
+                    });
+                }
+
+                if (nextQBtn) {
+                    nextQBtn.addEventListener('click', () => {
+                        blocks[currentQIndex].classList.add('hidden');
+                        currentQIndex++;
+                        if (currentQIndex < blocks.length) {
+                            blocks[currentQIndex].classList.remove('hidden');
+                        }
+                        feedbackBox.classList.add('hidden');
+                        nextQBtn.classList.add('hidden');
+                    });
+                }
+            }
+
+            // ===== Constructor de Semejanza (Juego) =====
+            const gameContainer = document.getElementById('game-1');
+            if (gameContainer) {
+                const pairs = gameContainer.querySelectorAll('.triangle-pair');
+                const checkBtn = document.getElementById('btnCheckGame');
+                const gameFeedback = document.getElementById('gameFeedback');
+                const gameFbText = gameFeedback ? gameFeedback.querySelector('.fb-text') : null;
+                const gameRetry = document.getElementById('gameRetry');
+                let selectedPair = null;
+
+                pairs.forEach(pair => {
+                    pair.addEventListener('click', () => {
+                        pairs.forEach(p => p.classList.remove('selected'));
+                        pair.classList.add('selected');
+                        selectedPair = pair;
+                    });
+                });
+
+                if (checkBtn) {
+                    checkBtn.addEventListener('click', () => {
+                        if (!selectedPair) {
+                            gameFeedback.classList.remove('hidden', 'success', 'error');
+                            gameFeedback.classList.add('error');
+                            gameFbText.innerHTML = '⚠️ Selecciona un par de triángulos primero.';
+                            if (gameRetry) gameRetry.classList.add('hidden');
+                            return;
+                        }
+
+                        const isCorrect = selectedPair.dataset.correct === 'true';
+                        gameFeedback.classList.remove('hidden', 'success', 'error');
+
+                        if (isCorrect) {
+                            selectedPair.classList.add('correct-pair');
+                            gameFeedback.classList.add('success');
+                            gameFbText.innerHTML = '✅ ¡Correcto! Los triángulos B₁ (lados 5 y 7) y B₂ (lados 10 y 14) son semejantes porque 10÷5 = 2 y 14÷7 = 2. Los lados son proporcionales.';
+                            if (gameRetry) gameRetry.classList.add('hidden');
+                            checkBtn.disabled = true;
+                            pairs.forEach(p => p.style.pointerEvents = 'none');
+                        } else {
+                            selectedPair.classList.add('incorrect-pair');
+                            gameFeedback.classList.add('error');
+
+                            let explanation = '';
+                            const pairId = selectedPair.dataset.pair;
+                            if (pairId === 'A') {
+                                explanation = 'Par A: 2, 3, 4 vs 5, 7, 9. Las razones son: 5÷2=2.5, 7÷3≈2.33, 9÷4=2.25. No son iguales, así que no son semejantes.';
+                            } else if (pairId === 'C') {
+                                explanation = 'Par C: 6, 6, 6 (equilátero) vs 10, 15, 12. Las razones son: 10÷6≈1.67, 15÷6=2.5, 12÷6=2. No son iguales, así que no son semejantes.';
+                            }
+
+                            gameFbText.innerHTML = `❌ Incorrecto. ${explanation} ¡Inténtalo de nuevo!`;
+                            if (gameRetry) gameRetry.classList.remove('hidden');
+                        }
+                    });
+                }
+
+                if (gameRetry) {
+                    gameRetry.addEventListener('click', () => {
+                        gameFeedback.classList.add('hidden');
+                        pairs.forEach(p => {
+                            p.classList.remove('selected', 'correct-pair', 'incorrect-pair');
+                        });
+                        selectedPair = null;
+                    });
+                }
+            }
+
+            // ===== Botón Reveal (Conocimientos Previos) =====
+            const revealBtn = document.getElementById('btnReveal');
+            const revealContent = document.getElementById('revealAnswers');
+            if (revealBtn && revealContent) {
+                revealBtn.addEventListener('click', () => {
+                    revealContent.style.display = revealContent.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
